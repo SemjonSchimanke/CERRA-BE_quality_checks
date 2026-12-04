@@ -68,8 +68,8 @@ WDIR=/scratch/smos/Long-term/CERRA
 cd $WDIR
 
 
-START=196101
-END=202612
+START=197001
+END=197912
 
 start_year=$((10#${START:0:4}))
 end_year=$((10#${END:0:4}))
@@ -97,6 +97,7 @@ for (( decade=(start_year/10)*10; decade<=end_year; decade+=10 )); do
     create_request $first_year $last_year
     mars < mars_request.dat
     echo "Data fetched."
+    rm mars_request.dat
 done
 
 
