@@ -1,17 +1,12 @@
 #!/usr/bin/env python
 # coding: utf-8
 
-# In[1]:
-
-
 import os
 import glob
 import numpy as np
 import pandas as pd
 import xarray as xr
-
-
-# In[2]:
+import matplotlib.pyplot as plt
 
 
 DIR_ERA5 = "/ec/res4/scratch/smos/Long-term/ERA5/"
@@ -82,9 +77,6 @@ variables = {
 }
 
 varinfo = variables[process_variable]
-
-
-# In[3]:
 
 
 def regional_mean(files, region, grib_filter):
@@ -176,9 +168,6 @@ def regional_mean(files, region, grib_filter):
     result = result.isel(time=np.sort(unique_indices))
 
     return result
-
-
-# In[4]:
 
 
 infile = os.path.join(
@@ -343,10 +332,6 @@ seasonal = pd.DataFrame({
 })
 
 
-# In[5]:
-
-
-import matplotlib.pyplot as plt
 
 fig, axes = plt.subplots(
     3, 2,
@@ -406,9 +391,6 @@ plt.tight_layout()
 fig.savefig(f"/home/smos/Figures/CERRA-ERA5_longterm/CERRA-ERA5_series_{region["savename"]}.png", dpi=200, format="png")
 
 
-# In[6]:
-
-
 # Annual difference
 annual_diff = annual["ERA5"] - annual["CERRA"]
 
@@ -417,8 +399,6 @@ seasonal_diff = (
     seasonal["ERA5"] - seasonal["CERRA"]
 )
 
-
-# In[7]:
 
 
 fig, axes = plt.subplots(
@@ -474,9 +454,6 @@ fig.suptitle(
 
 plt.tight_layout()
 fig.savefig(f"/home/smos/Figures/CERRA-ERA5_longterm/CERRA-ERA5_series_diff_{region["savename"]}.png", dpi=200, format="png")
-
-
-# In[ ]:
 
 
 
